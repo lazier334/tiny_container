@@ -1,5 +1,5 @@
 <resources>
-    <string name="tc4_app_name">Tiny Container</string>
+    <string name="tc4_app_name">Tiny Container 17</string>
 
     <!-- ==================== Common Buttons ==================== -->
     <string name="tc4_btn_ok">OK</string>
@@ -105,6 +105,8 @@
     <string name="tc4_settings_manage_files_desc">Allow the container to access Android files\nWhen using official containers, Android storage is usually at /mnt/sdcard</string>
     <string name="tc4_settings_battery_title">Battery Unrestricted</string>
     <string name="tc4_settings_battery_desc">Disable battery optimization to prevent the app from being killed by the system</string>
+    <string name="tc4_settings_local_network_title">Local Network Access</string>
+    <string name="tc4_settings_local_network_desc">Required on Android 17+ so other devices on your LAN can reach SSH/web services in the container.\nTakes effect immediately. Restart the service if it was already running.</string>
 
     <!-- ==================== Help Page ==================== -->
     <string name="tc4_help_source_code_title">Source Code Repository</string>
@@ -187,6 +189,10 @@
     <!-- ==================== Permissions ==================== -->
     <string name="tc4_permission_file_granted">File management permission granted</string>
     <string name="tc4_permission_file_denied">File management permission denied</string>
+    <string name="tc4_permission_local_network_granted">Local network access granted</string>
+    <string name="tc4_permission_local_network_denied">Local network access denied. Other devices on your LAN will not be able to reach SSH/web services in the container.</string>
+    <string name="tc4_permission_local_network_required">Android 17+ requires local network access so other devices can reach SSH/web services in the container. Please grant it before starting the container.</string>
+    <string name="tc4_permission_open_settings">Settings</string>
 
     <!-- ==================== Signal 9 Page ==================== -->
     <string name="tc4_signal9_title">What happened?</string>

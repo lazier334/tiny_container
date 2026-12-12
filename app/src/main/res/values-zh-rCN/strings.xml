@@ -1,5 +1,5 @@
 <resources>
-    <string name="tc4_app_name">小小容器</string>
+    <string name="tc4_app_name">小小容器17</string>
 
     <!-- ==================== Common Buttons ==================== -->
     <string name="tc4_btn_ok">确定</string>
@@ -105,6 +105,8 @@
     <string name="tc4_settings_manage_files_desc">允许在容器中访问安卓文件\n使用官方容器时，安卓存储空间通常在/mnt/sdcard</string>
     <string name="tc4_settings_battery_title">电池无限制</string>
     <string name="tc4_settings_battery_desc">关闭电池优化，防止软件被系统杀死</string>
+    <string name="tc4_settings_local_network_title">局域网访问权限</string>
+    <string name="tc4_settings_local_network_desc">Android 17 及以上需要此权限，局域网内的其他设备才能访问容器里的 SSH / Web 服务。\n授权立即生效；若服务已在运行，请重启该服务。</string>
 
     <!-- ==================== Help Page ==================== -->
     <string name="tc4_help_source_code_title">前往代码仓库</string>
@@ -187,6 +189,10 @@
     <!-- ==================== Permissions ==================== -->
     <string name="tc4_permission_file_granted">已获得文件管理权限</string>
     <string name="tc4_permission_file_denied">文件管理权限被拒绝</string>
+    <string name="tc4_permission_local_network_granted">已获得局域网访问权限</string>
+    <string name="tc4_permission_local_network_denied">未获得局域网访问权限，局域网内的其他设备将无法访问容器里的 SSH / Web 服务。</string>
+    <string name="tc4_permission_local_network_required">Android 17 及以上需要「局域网访问」权限，其他设备才能访问容器里的 SSH / Web 服务。请在启动容器前完成授权。</string>
+    <string name="tc4_permission_open_settings">去设置</string>
 
     <!-- ==================== Signal 9 Page ==================== -->
     <string name="tc4_signal9_title">发生了什么？</string>

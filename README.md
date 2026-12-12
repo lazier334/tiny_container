@@ -1,6 +1,17 @@
 [中文版](README.zh.md)
 
-# Tiny Container
+# Tiny Container 17
+
+> [!NOTE]
+> **This repository is a modified build**: package name `com.fct.tc417`, app name "Tiny Container 17", based on upstream Tiny Container 4.2.3. It can be installed alongside the original app.
+>
+> Changes:
+> 1. Android 17 (API 37) local network support: declares and requests `ACCESS_LOCAL_NETWORK` at runtime, fixing the issue where SSH/web services inside the container could not be reached from other devices on the LAN.
+> 2. New package name, app name and shortcut action to avoid conflicts with the original app.
+> 3. Upstream auto-update check is disabled by default (`UpdateChecker.API_URL`).
+>
+> Note: app data is separate. Export containers from the original app and import them here.
+
 
 > [!NOTE]
 > Linux is powerful. Linux can also be easy to use.
@@ -57,6 +68,8 @@ APKs are available on the [releases](https://github.com/Cateners/tiny_container/
 After cloning the repository, download the prebuilt library jniLibs.zip from the releases page and extract it to app/src/main/jniLibs/arm64-v8a. Then you can open and build the project normally in Android Studio.  
 For automatic container installation on first launch, rename your container to rootfs.tar.zst and place it in app/src/main/assets.  
 For container information, including how to make your own containers and some pre-built containers I've already prepared, check out [this](https://github.com/tiny-computer/images) repository.
+
+For this mod build specifically, see [BUILD-AND-INSTALL.md](BUILD-AND-INSTALL.md). It needs JDK 21, Android SDK platform `android-37.0`, build-tools `37.0.0`, NDK `28.2.13676358` and CMake `3.22.1`; `jniLibs.zip` from the upstream v4.2.2 release works unchanged. Release builds are signed with `dist/tc417-release.jks`.
 
 The jniLibs.zip prebuilt libraries come from my fork of [termux-packages](https://github.com/tiny-computer/termux-packages).  
 My main modifications there are:

@@ -5,8 +5,9 @@ Please be patient for about 5 minutes — the system will automatically complete
 You can tap the button in the top-right corner to grant some permissions to the app:
 - File access permission allows the container to access Android storage.
 - Disabling battery optimization reduces the chance of the app being killed by the system.
+- **Local network access (required on Android 17+)**: without it, other devices on your LAN cannot reach SSH/web services running in the container.
 
-Tiny Container works fine even without granting these permissions.
+Tiny Container works fine even without granting these permissions. However, on Android 17 and later, if local network access is denied, services inside the container can only be reached from the phone itself.
 
 ---
 

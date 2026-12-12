@@ -2,6 +2,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
     <uses-permission android:name="android.permission.INTERNET" />
+    <!-- Android 17 (API 37) 本地网络保护：声明并运行时申请，否则局域网设备无法访问容器内的服务 -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
     <uses-permission android:name="android.permission.VIBRATE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE"
@@ -44,7 +46,7 @@
 
             <!-- ShortcutManager 快捷方式启动 -->
             <intent-filter>
-                <action android:name="com.fct.tc4.action.SHORTCUT" />
+                <action android:name="com.fct.tc417.action.SHORTCUT" />
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>

@@ -1,6 +1,17 @@
 [English](README.md)
 
-# Tiny Container
+# 小小容器17（Tiny Container 17）
+
+> [!NOTE]
+> **本仓库是二改版**：包名 `com.fct.tc417`，显示名「小小容器17」，基于上游 Tiny Container 4.2.3 修改，可与原版共存。
+>
+> 主要改动：
+> 1. 补上 Android 17（API 37）的本地网络权限：声明并运行时申请 `ACCESS_LOCAL_NETWORK`，修复升级 Android 17 后容器内 SSH / Web 服务无法被局域网其他设备访问的问题；
+> 2. 更换包名、应用名与快捷方式 action，避免与原版冲突；
+> 3. 默认关闭对上游仓库的自动更新检查（发布自己的版本时请修改 `UpdateChecker.API_URL`）。
+>
+> 注意：两版数据互相独立。原版里已装好的容器，请先在原版「导出」，再到本版「导入」。
+
 
 > [!NOTE]
 > Linux 很强大。Linux 也可以易于使用。
@@ -57,6 +68,8 @@ apk安装包见[releases](https://github.com/Cateners/tiny_container/releases)�
 克隆仓库后，在release页下载预编译库jniLibs.zip并解压到app/src/main/jniLibs/arm64-v8a，然后就可以正常在Android Studio打开项目编译了。  
 如果要做到启动时自动安装容器的效果，可把容器重命名为rootfs.tar.zst并放到app/src/main/assets。  
 容器的信息，包括如何制作容器以及一些我已经制作好的容器在[此](https://github.com/tiny-computer/images)仓库。
+
+本 Mod 的编译细节见 [BUILD-AND-INSTALL.md](BUILD-AND-INSTALL.md)：需要 JDK 21、Android SDK platform `android-37.0`、build-tools `37.0.0`、NDK `28.2.13676358`、CMake `3.22.1`；`jniLibs.zip` 用上游 v4.2.2 的即可。release 包使用 `dist/tc417-release.jks` 签名。
 
 jniLibs.zip预编译库来自我fork的[termux-packages](https://github.com/tiny-computer/termux-packages)仓库。  
 我主要修改了

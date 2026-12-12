@@ -37,5 +37,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Tiny Container"
+rootProject.name = "Tiny Container 17"
 include(":app")

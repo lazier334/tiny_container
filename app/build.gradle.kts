@@ -20,17 +20,17 @@ plugins {
 }
 
 android {
-    namespace = "com.fct.tc4"
+    namespace = "com.fct.tc417"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.fct.tc4"
+        applicationId = "com.fct.tc417"
         minSdk = 28
         targetSdk = 37
-        versionCode = 4
-        versionName = "4.2.3"
+        versionCode = 5
+        versionName = "4.2.3-mod.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters.add("arm64-v8a")
