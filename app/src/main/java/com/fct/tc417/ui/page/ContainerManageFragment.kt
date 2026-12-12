@@ -42,6 +42,7 @@ import com.fct.tc417.ui.misc.ConfirmDialogFragment
 import com.fct.tc417.ui.misc.ConfirmInstallDialogFragment
 import androidx.fragment.app.DialogFragment
 import com.fct.tc417.ui.misc.ContainerEditDialogFragment
+import com.fct.tc417.ui.misc.ContainerProcessCleaner
 import com.fct.tc417.ui.misc.FakeProgressDialogFragment
 import com.fct.tc417.ui.misc.Global
 import com.fct.tc417.ui.page.formatBytes
@@ -50,7 +51,9 @@ import com.google.android.material.snackbar.Snackbar
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class ContainerManageFragment : Fragment() {
     private var _binding: Tc4FragmentContainerManageBinding? = null
@@ -84,6 +87,43 @@ class ContainerManageFragment : Fragment() {
         viewModel.startImport()
     }
 
+    /** 强制停止容器：确认后杀掉容器进程组及残留进程（用于"容器卡住/重启失败"时） */
+    private fun requestForceStop(code: String, displayName: String) {
+        val key = "confirm_force_stop"
+        childFragmentManager.setFragmentResultListener(key, viewLifecycleOwner) { _, bundle ->
+            if (bundle.getBoolean(ConfirmDialogFragment.KEY_CONFIRMED)) {
+                performForceStop(code)
+            }
+        }
+        if (childFragmentManager.findFragmentByTag("confirm_$key") == null) {
+            ConfirmDialogFragment.show(
+                childFragmentManager, key,
+                title = getString(R.string.tc4_dialog_force_stop_title),
+                message = getString(R.string.tc4_dialog_force_stop_message, displayName),
+                positiveText = getString(R.string.tc4_btn_force_stop),
+                negativeText = getString(R.string.tc4_btn_cancel)
+            )
+        }
+    }
+
+    private fun performForceStop(code: String) {
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch {
+            val killed = withContext(Dispatchers.IO) {
+                ContainerProcessCleaner.forceStop(appContext, code)
+            }
+            // 容器已被强停：关闭可能残留的终端 overlay，避免继续显示旧会话
+            mainViewModel.closeTerminal()
+            val root = _binding?.root ?: return@launch
+            val message = if (killed > 0) {
+                getString(R.string.tc4_force_stop_success, killed)
+            } else {
+                getString(R.string.tc4_force_stop_none)
+            }
+            Snackbar.make(root, message, Snackbar.LENGTH_LONG).show()
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         requireActivity().title = getString(R.string.tc4_container_title)
@@ -108,6 +148,7 @@ class ContainerManageFragment : Fragment() {
                 ContainerEditDialogFragment.newInstance(code, name, description)
                     .show(childFragmentManager, "edit_container_$code")
             },
+            onForceStop = { code, displayName -> requestForceStop(code, displayName) },
             onLaunch = { code -> mainViewModel.navigateTo(MainViewModel.Screen.ContainerMain(code)) }
         )
         binding.viewpager.adapter = adapter
@@ -452,6 +493,7 @@ private class ContainerCardViewHolder(
     private val onDelete: (code: String, displayName: String) -> Unit,
     private val onExport: (code: String, displayName: String) -> Unit,
     private val onEdit: (code: String, name: String, description: String) -> Unit,
+    private val onForceStop: (code: String, displayName: String) -> Unit,
     private val onLaunch: (code: String) -> Unit
 ) : RecyclerView.ViewHolder(binding.root) {
 
@@ -498,6 +540,9 @@ private class ContainerCardViewHolder(
                 binding.launch.setOnClickListener {
                     currentItem?.let { onLaunch(it.code) }
                 }
+                binding.forceStop.setOnClickListener {
+                    currentItem?.let { onForceStop(it.code, displayName) }
+                }
                 binding.delete.setOnClickListener {
                     currentItem?.let { onDelete(it.code, displayName) }
                 }
@@ -543,6 +588,7 @@ private class ContainerCardAdapter(
     private val onDelete: (code: String, displayName: String) -> Unit,
     private val onExport: (code: String, displayName: String) -> Unit,
     private val onEdit: (code: String, name: String, description: String) -> Unit,
+    private val onForceStop: (code: String, displayName: String) -> Unit,
     private val onLaunch: (code: String) -> Unit
 ) : ListAdapter<ContainerItem, ContainerCardViewHolder>(DiffCallback) {
 
@@ -552,7 +598,7 @@ private class ContainerCardAdapter(
             parent,
             false
         )
-        return ContainerCardViewHolder(cardBinding, onDelete, onExport, onEdit, onLaunch)
+        return ContainerCardViewHolder(cardBinding, onDelete, onExport, onEdit, onForceStop, onLaunch)
     }
 
     override fun onBindViewHolder(holder: ContainerCardViewHolder, position: Int) {

@@ -4,10 +4,10 @@
 
 | 文件 | 说明 |
 | --- | --- |
-| `dist/TinyContainer17-4.2.3-mod.1-release.apk` | 已签名的 release APK，可直接安装 |
+| `dist/TinyContainer17-4.2.3-mod.2-release.apk` | 已签名的 release APK，可直接安装 |
 | `dist/tc417-release.jks` | 本 Mod 的签名证书（alias `tc417`，密码 `tc417modpass`），**后续升级必须用同一签名，请妥善保存** |
 
-APK 信息：包名 `com.fct.tc417`，versionCode `5`，versionName `4.2.3-mod.1`，targetSdk `37`，minSdk `28`，仅 arm64-v8a。
+APK 信息：包名 `com.fct.tc417`，versionCode `6`，versionName `4.2.3-mod.2`，targetSdk `37`，minSdk `28`，仅 arm64-v8a。
 
 ## 安装
 
@@ -23,6 +23,17 @@ APK 信息：包名 `com.fct.tc417`，versionCode `5`，versionName `4.2.3-mod.1
 
 1. 在原版里对容器点“导出”，得到 `rootfs.tar.zst`（包含 `.tiny.yaml`）；
 2. 在本版里“导入”该文件。
+
+## 容器卡住时：强制停止
+
+容器终端停在 `[进程已完成 - 按 Enter]`、或退出后重新启动一直起不来时：
+
+1. 返回「容器管理」页面；
+2. 点容器右上角的方形「强制停止」按钮，确认；
+3. 看到“已强制停止，清理了 N 个进程”提示后，再点启动即可。
+
+该按钮会杀掉容器的进程组以及仍残留在该容器目录下的进程（包括容器里启动的
+sshd / web 服务 / 后台任务），因此容器内未保存的数据可能丢失。
 
 ## 验证局域网是否放行
 

@@ -260,6 +260,12 @@
     <!-- ==================== Container Card Tooltips ==================== -->
     <string name="tc4_tooltip_export">导出</string>
     <string name="tc4_tooltip_launch">启动</string>
+    <string name="tc4_tooltip_force_stop">强制停止</string>
+    <string name="tc4_btn_force_stop">强制停止</string>
+    <string name="tc4_dialog_force_stop_title">强制停止容器</string>
+    <string name="tc4_dialog_force_stop_message">将杀死「%1$s」容器内的所有进程（包括容器里启动的 SSH / Web 服务等），未保存的数据可能丢失。</string>
+    <string name="tc4_force_stop_success">已强制停止，清理了 %1$d 个进程</string>
+    <string name="tc4_force_stop_none">没有发现该容器正在运行的进程</string>
     <string name="tc4_tooltip_remove_error">移除出错条目</string>
 
     <!-- ==================== Features Page ==================== -->

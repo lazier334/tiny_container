@@ -35,6 +35,17 @@ distributed under the same license. The original copyright notices are kept.
    - `UpdateChecker.API_URL` and the update banner link point to a placeholder
      repository; replace them with your own fork if you publish builds.
 
+3. **Force stop button (container card)**
+   - `tc4_view_container_card.xml` and its `layout-w600dp` variant: a "force
+     stop" button next to "launch".
+   - `ui/misc/ContainerProcessCleaner.kt`: records the container process group
+     at launch, kills it on demand, then scans `/proc` for remaining same-UID
+     processes whose command line references the container directory.
+   - `ContainerMainViewModel.exitContainer()` uses the same recorded group as a
+     fallback when the user already typed `exit` and the session pid is gone.
+   - Useful when the container terminal is stuck at "process completed - press
+     Enter" or a restart fails because old sshd/web processes still hold ports.
+
 ## Not modified
 
 proot / rootfs handling, native JNI code, X11/VNC/webview features, container

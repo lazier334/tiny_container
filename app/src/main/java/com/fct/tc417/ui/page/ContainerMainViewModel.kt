@@ -33,6 +33,7 @@ import com.fct.tc417.R
 import com.fct.tc417.TinyIpp
 import com.fct.tc417.TinyStorage
 import com.fct.tc417.ui.misc.ConfigManager
+import com.fct.tc417.ui.misc.ContainerProcessCleaner
 import com.fct.tc417.ui.misc.Global
 import com.fct.tc417.ui.misc.UpdateChecker
 import com.fct.tc417.ui.misc.UpdateResult
@@ -139,8 +140,12 @@ class ContainerMainViewModel(
         TinyStorage.stop()
         val pid = Global.terminalSession?.pid ?: 0
         if (pid > 0) {
-            Os.kill(-pid, OsConstants.SIGQUIT)
+            runCatching { Os.kill(-pid, OsConstants.SIGQUIT) }
+        } else {
+            // 用户可能已在容器里 exit，会话 pid 已失效；用启动时记录的进程组兜底清理残留
+            runCatching { ContainerProcessCleaner.killRecordedGroup(getApplication(), code) }
         }
+        ContainerProcessCleaner.clearProcessGroup(getApplication(), code)
         Global.newSession()
         Global.setupEnvironment()
         Global.sendCommand("rm ${getApplication<Application>().filesDir}/boot_${code}.sh")
@@ -185,6 +190,10 @@ class ContainerMainViewModel(
                 Global.onSessionSignal9?.invoke()
             }
         })
+        // 记录容器进程组，供“强制停止”和“退出容器”兜底清理
+        Global.terminalSession?.pid?.takeIf { it > 0 }?.let { pid ->
+            ContainerProcessCleaner.recordProcessGroup(app, code, pid)
+        }
         Global.onSessionSignal9 = {
             val intent = Intent(getApplication(), Signal9Activity::class.java)
             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

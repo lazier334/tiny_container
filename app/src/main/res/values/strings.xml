@@ -260,6 +260,12 @@
     <!-- ==================== Container Card Tooltips ==================== -->
     <string name="tc4_tooltip_export">Export</string>
     <string name="tc4_tooltip_launch">Launch</string>
+    <string name="tc4_tooltip_force_stop">Force stop</string>
+    <string name="tc4_btn_force_stop">Force stop</string>
+    <string name="tc4_dialog_force_stop_title">Force stop container</string>
+    <string name="tc4_dialog_force_stop_message">This kills every process of "%1$s", including SSH/web services started inside the container. Unsaved data in the container may be lost.</string>
+    <string name="tc4_force_stop_success">Force stopped, %1$d process(es) killed</string>
+    <string name="tc4_force_stop_none">No running process found for this container</string>
     <string name="tc4_tooltip_remove_error">Remove error entry</string>
 
     <!-- ==================== Features Page ==================== -->

@@ -76,6 +76,13 @@
                         android:tooltipText="@string/tc4_quicks_cd_edit"
                         app:icon="@drawable/edit_24dp_eaddff_fill0_wght400_grad0_opsz24" />
                     <Button
+                        android:id="@+id/force_stop"
+                        style="?attr/materialIconButtonStyle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:tooltipText="@string/tc4_tooltip_force_stop"
+                        app:icon="@drawable/stop_24dp_1f1f1f_fill0_wght400_grad0_opsz24" />
+                    <Button
                         android:id="@+id/launch"
                         style="?attr/materialIconButtonStyle"
                         android:layout_width="wrap_content"

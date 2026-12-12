@@ -29,8 +29,8 @@ android {
         applicationId = "com.fct.tc417"
         minSdk = 28
         targetSdk = 37
-        versionCode = 5
-        versionName = "4.2.3-mod.1"
+        versionCode = 6
+        versionName = "4.2.3-mod.2"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         ndk {
             abiFilters.add("arm64-v8a")
